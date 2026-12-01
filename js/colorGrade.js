@@ -537,7 +537,7 @@
                 JSON.stringify(creativeName) + ', ' + planArg + ');';
             evalScript(call, function (r2) {
                 if (r2 && /^error/i.test(r2)) handleResult(r2);
-                else setStatus('Color grade applied.', 'success');
+                else DM_colorGradeStatus(r2);
             });
         });
     }

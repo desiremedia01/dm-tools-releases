@@ -366,6 +366,20 @@ document.getElementById('undoBtn').addEventListener('click', function() {
         window.DmClipPosition.undo();
         return;
     }
+    if (HOST === 'PPRO' && _lastEffect.type === 'Color Grade') {
+        setStatus('Undoing Color Grade...', 'busy');
+        evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prColorGradeUndo();', function (res) {
+            var p = String(res || '').split('|');
+            if (p[0] !== 'OK') { setStatus(res || 'Premiere did not respond.', 'error'); return; }
+            _lastEffect = null;
+            var ub = document.getElementById('undoBtn');
+            if (ub) { ub.style.display = 'none'; ub.title = 'Undo last effect'; }
+            var steps = Number(p[1]), removed = Number(p[2]);
+            if (steps) setStatus('Color Grade undone.', 'success');
+            else setStatus('Color Grade undone: removed ' + removed + ' layer' + (removed === 1 ? '' : 's') + '. Other edits came after it, so layers it had replaced were not brought back.', 'success');
+        });
+        return;
+    }
     setStatus('Undoing ' + _lastEffect.type + '...', 'busy');
     var undoScript = HOST === 'PPRO'
         ? '$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); undoLastEffect("' + (_lastEffect.compName || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '", "' + (_lastEffect.layerName || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '");'
@@ -575,9 +589,22 @@ cgApplyBtn.addEventListener('click', function() {
     if (window.DM_applyColorGrade) { window.DM_applyColorGrade(drone, camera, creative); return; }
     evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prColorGrade(' + JSON.stringify(drone) + ', ' + JSON.stringify(camera) + ', ' + JSON.stringify(creative) + ');', function(res) {
         if (res && /^error/i.test(res)) handleResult(res);
-                else setStatus('Color grade applied.', 'success');
+                else DM_colorGradeStatus(res);
     });
 });
+
+/* Color Grade result line: layers per AG track for the selected clips, and Lumetri coverage. */
+function DM_colorGradeStatus(res) {
+    var r = String(res || '');
+    var sm = /SEL:(\d+) LAYERS:(\d+)\/(\d+)\/(\d+)/.exec(r), lm = /Lumetri no AG_Grade: (\d+)\/(\d+)/.exec(r);
+    if (/UNDO:1/.test(r)) { trackEffect('Color Grade', null, null); var ub = document.getElementById('undoBtn'); if (ub) ub.title = 'Undo Color Grade'; }
+    var problems = [];
+    if (sm && (sm[2] === '0' || sm[3] === '0' || sm[4] === '0')) problems.push('placed Conversion ' + sm[2] + ', Grade ' + sm[3] + ', Creative ' + sm[4]);
+    if (lm && lm[1] !== lm[2]) problems.push('Lumetri Color added to only ' + lm[1] + ' of ' + lm[2] + ' AG_Grade clips');
+    if (problems.length) { setStatus('Color grade applied, but ' + problems.join('; ') + '.', 'error'); return; }
+    if (sm) setStatus('Color grade applied to ' + sm[1] + ' selected clip' + (sm[1] === '1' ? '' : 's') + '.', 'success');
+    else setStatus('Color grade applied.', 'success');
+}
 
 /* ── Soundboard Data ──────────────────────────────── */
 var SOUND_LIBRARY = [

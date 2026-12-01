@@ -10,7 +10,7 @@
         { i: 14, label: 'Temperature', min: -100, max: 100, step: 1, def: 0 },
         { i: 15, label: 'Tint', min: -100, max: 100, step: 1, def: 0 },
         { i: 16, label: 'Saturation', min: 0, max: 200, step: 1, def: 100 },
-        { i: 19, label: 'Exposure', min: -5, max: 5, step: 0.05, def: 0 },
+        { i: 19, label: 'Exposure', min: -5, max: 5, step: 0.05, def: 0, gapBefore: true },
         { i: 20, label: 'Contrast', min: -100, max: 100, step: 1, def: 0 },
         { i: 21, label: 'Highlights', min: -100, max: 100, step: 1, def: 0 },
         { i: 22, label: 'Shadows', min: -100, max: 100, step: 1, def: 0 },
@@ -91,7 +91,7 @@
                     return;
                 }
                 if (parts[0] !== 'OK') {
-                    order = []; queue = {};
+                    order = []; queue = {}; endBatch();
                     setStatusLine(parts[0] === 'ERR' ? parts.slice(1).join('|') : 'Premiere did not respond.', false);
                     setReady(false);
                     return;
@@ -105,13 +105,28 @@
            Premiere records no Undo step for scripted parameter writes. Sliders therefore
            commit their final value through QE (one native step per adjustment). Curves and
            the two Creative controls QE cannot address are undone by this panel instead. */
-        function remember(entry) { past.push(entry); if (past.length > 100) past.shift(); showUndo(); }
+        var batch = null, undoSeq = 0;   /* while a section Reset runs, its steps collect here */
+        function remember(entry) {
+            if (batch) { batch.push(entry); return; }
+            past.push(entry); if (past.length > 100) past.shift(); showUndo();
+        }
+        function endBatch() {
+            var steps = batch; batch = null;
+            if (steps && steps.length) remember(steps.length === 1 ? steps[0] : { kind: 'group', steps: steps });
+        }
         function showUndo() { if (undoBtn) undoBtn.disabled = !past.length || !ready; }
         function undo() {
             if (!past.length) { evalScript('app.enableQE();qe.project.undo();', function () { setTimeout(refresh, 60); }); return; }
             var entry = past.pop(); showUndo();
             function after() { setTimeout(refresh, 60); }
-            if (entry.kind === 'native') enqueue('undo', '"undo",' + entry.stack + ',' + entry.count, after, function (msg) { setStatusLine(msg, false); });
+            undoEntry(entry, after);
+        }
+        function undoEntry(entry, after) {
+            if (entry.kind === 'group') {
+                for (var g = entry.steps.length - 1; g >= 0; g--) undoEntry(entry.steps[g], g === 0 ? after : null);
+                return;
+            }
+            if (entry.kind === 'native') enqueue('undo:' + (++undoSeq), '"undo",' + entry.stack + ',' + entry.count, after, function (msg) { setStatusLine(msg, false); });
             else if (entry.kind === 'set') enqueue('set:' + entry.index, '"set",' + entry.index + ',' + entry.before, after);
             else enqueue('curve:' + entry.tag, '"curve",' + JSON.stringify(entry.tag) + ',' + JSON.stringify(entry.before), after);
         }
@@ -354,15 +369,52 @@
             parent.appendChild(row); track(input);
             return { row: row, name: name, input: input, value: val };
         }
-        function group(title) {
+        function group(title, onReset, help) {
             var wrap = el('div', 'lum-group');
-            wrap.appendChild(el('div', 'pd-label', title));
+            var head = el('div', 'lum-group-head');
+            head.appendChild(el('div', 'pd-label', title));
+            if (onReset) {
+                var b = el('button', 'btn lum-group-reset', 'Reset'); b.type = 'button';
+                b.setAttribute('aria-label', 'Reset ' + title);
+                b.setAttribute('data-help', help);
+                b.addEventListener('click', function () { b.blur(); if (ready) runReset(onReset); });
+                head.appendChild(b);
+            }
+            wrap.appendChild(head);
             body.appendChild(wrap);
             return wrap;
+        }
+        /* One click = one undo step. A no-op read closes the batch after the writes. */
+        function runReset(fn) {
+            endBatch(); batch = [];
+            fn();
+            enqueue('reset-end:' + (++undoSeq), '"read"', function () { endBatch(); setTimeout(refresh, 60); }, function () { endBatch(); });
+        }
+        function resetBasic() {
+            BASIC.forEach(function (cfg) {
+                var st = sliders[cfg.i];
+                if (st && st.reset && Number(st.input.value) !== cfg.def) st.reset();
+            });
+        }
+        function resetCurves() {
+            var flat = curveText('cubic', [[0, 0], [1, 1]]);
+            CHANNELS.forEach(function (ch) {
+                var before = curveText('cubic', curves[ch.tag] || [[0, 0], [1, 1]]);
+                curves[ch.tag] = [[0, 0], [1, 1]];
+                if (before === flat) return;
+                enqueue('curve:' + ch.tag, '"curve",' + JSON.stringify(ch.tag) + ',' + JSON.stringify(flat));
+                remember({ kind: 'curve', tag: ch.tag, before: before });
+            });
+            draw();
+        }
+        function resetSat() {
+            if (!satCustom && Number(satAmount.value) === 0 && Number(satRangeInput.value) === Math.round(DEFAULT_RANGE * 100)) return;
+            satBegin(); satAmount.value = 0; satRangeInput.value = Math.round(DEFAULT_RANGE * 100); writeSat(); satEnd();
         }
         function numeric(parent, list) {
             list.forEach(function (cfg) {
                 var r = sliderRow(parent, cfg.label, cfg.min, cfg.max, cfg.step, cfg.def, 'Drag to adjust. Double-click to reset.');
+                if (cfg.gapBefore) r.row.classList.add('lum-row-gap');
                 var state = sliders[cfg.i] = { input: r.input, value: r.value, cfg: cfg, last: cfg.def, open: false };
                 var start = cfg.def;
                 function begin() {
@@ -391,17 +443,18 @@
                 r.input.addEventListener('input', send);
                 r.input.addEventListener('change', commit);
                 function reset() { if (!ready) return; r.input.value = cfg.def; send(); commit(); r.input.blur(); }
+                state.reset = reset;
                 r.name.addEventListener('dblclick', reset);
                 r.input.addEventListener('dblclick', reset);
             });
         }
         function build() {
-            numeric(group('Basic Correction'), BASIC);
+            numeric(group('Basic Correction', resetBasic, 'Set every Basic Correction control back to its default.'), BASIC);
             /* Creative was removed from the panel at Matheus's request (13 Nov 2026); the
                script side still supports it, so restoring it is this one line:
                numeric(group('Creative'), CREATIVE); */
 
-            var cg = group('RGB Curves');
+            var cg = group('RGB Curves', resetCurves, 'Set all four curves (Luma, Red, Green, Blue) back to a straight line.');
             var bar = el('div', 'lum-tabs');
             CHANNELS.forEach(function (ch, index) {
                 var b = el('button', 'btn lum-tab', ch.label); b.type = 'button';
@@ -422,7 +475,7 @@
             canvas.setAttribute('data-help', 'Click to add a point, drag to move it, double-click a point to remove it.');
             cg.appendChild(canvas); ctx = canvas.getContext('2d'); bindCanvas();
 
-            var sg = group('Sat vs Sat');
+            var sg = group('Sat vs Sat', resetSat, 'Remove the Sat vs Sat adjustment.');
             /* A small graph like the old Lumetri panel: the left point sets how much is pulled
                out, the right point sets how far up the saturation range it reaches. */
             satAmount = { value: 0 }; satRangeInput = { value: Math.round(DEFAULT_RANGE * 100) };
