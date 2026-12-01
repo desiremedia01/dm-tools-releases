@@ -861,7 +861,7 @@
             });
             var paths = Object.keys(pathsSet);
             var escaped = JSON.stringify(paths).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-            evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); preloadSounds(\'' + escaped + '\');', function() {
+            evalScript(dmPrJsxLoad() + ' preloadSounds(\'' + escaped + '\');', function() {
                 var items = plan.map(function(p) {
                     return { path: p._file, t: p.t, dur: p.dur };
                 });

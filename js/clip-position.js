@@ -18,9 +18,33 @@
         var past = [], future = [], historyWanted = [], historyState = null, historyEpoch = 0;
         var ownsHistory = false, keysRegistered = null;
         var nativeCommits = [], nativeBusy = false, blurTimer = null, lastTransformError = null;
+        // Reset = Position to the sequence centre, then Scale to 100. Each is its own
+        // native Undo step in Premiere; the panel undo takes both back in one click.
+        var resetSteps = [], resetGroupId = 0, resetChanged = false;
+        function frameSize(key) {
+            var m = null;
+            try { m = /\|(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)$/.exec(decodeURIComponent(key)); } catch (e) {}
+            return m ? [Number(m[1]), Number(m[2])] : null;
+        }
+        function finishReset() {
+            setStatus(resetChanged ? 'Framing reset.' : 'Framing is already at the default.', resetChanged ? 'success' : 'info');
+        }
         var isMac = /Mac/i.test(navigator.platform), nativeZ = isMac ? 6 : 90;
-        function script(args) {
-            return 'if(typeof prTransformSelected!=="function"||prTransformSelected.dmHistoryVersion!==7){$.evalFile(' + JSON.stringify(getPrJsxPath()) + ');}prTransformSelected(' + args + ');';
+        // Loading pr-tools.jsx costs about 0.75 s in Premiere (measured 2026-12-01),
+        // so load it only when the file on disk changed since the last load.
+        function jsxLoad() {
+            var path = getPrJsxPath(), stamp = '';
+            try { var st = require('fs').statSync(path); stamp = String(st.mtimeMs) + ':' + st.size; } catch (e) {}
+            var load = '$.evalFile(' + JSON.stringify(path) + ');';
+            if (!stamp) return load;
+            return 'if($.global.__dmPrJsxStamp!==' + JSON.stringify(stamp) + '||typeof prTransformNativeCommit!=="function"||typeof prTransformSelected!=="function"||prTransformSelected.dmHistoryVersion!==7){' +
+                load + '$.global.__dmPrJsxStamp=' + JSON.stringify(stamp) + ';}';
+        }
+        function script(args) { return jsxLoad() + 'prTransformSelected(' + args + ');'; }
+        var timings = [];
+        function timed(kind, started) {
+            timings.push({ kind: kind, ms: Math.round(performance.now() - started), at: Date.now() });
+            if (timings.length > 200) timings.shift();
         }
         function number(value) { return String(Math.round(value * 100) / 100); }
         function message(text) { note.textContent = text || ''; note.hidden = !text; }
@@ -44,6 +68,8 @@
             var button = document.getElementById('undoBtn');
             var localUndo = document.getElementById('prTransformUndo');
             if (localUndo) localUndo.disabled = !past.length || busy || !!pending || !!gesture || !!editing || !!historyWanted.length;
+            // One undo for the whole panel (decided 2026-12-01): the header button
+            // undoes whatever came last, a framing change included.
             if (past.length) {
                 trackEffect('Position', null, null);
                 if (button) button.title = 'Undo Position / Scale';
@@ -78,7 +104,7 @@
         if (typeof cs.registerKeyEventsInterest === 'function') cs.registerKeyEventsInterest('');
         function render() {
             inputs.forEach(function (input, index) {
-                var blocked = nativeBusy || alignWanted || historyWanted.length > 0 || (!gesture && !editing && (!!activeWrite || !!pending)) ||
+                var blocked = nativeBusy || alignWanted || historyWanted.length > 0 || resetSteps.length > 0 || (!gesture && !editing && (!!activeWrite || !!pending)) ||
                     (dragRead && dragRead.index !== index) ||
                     (gesture && gesture.index !== index) || (editing && editing.index !== index);
                 // Keep an in-progress text edit stable. Committed edits and drags
@@ -106,12 +132,16 @@
             document.documentElement.classList.remove('dm-position-dragging');
         }
         function failed(result, notify) {
-            lastTransformError = {time:Date.now(), result:String(result), axis:activeWrite ? activeWrite.axis : gesture ? gesture.axis : null,
-                values:state ? state.values.slice() : null, nativeBusy:nativeBusy};
-            console.warn('DM Tools transform',lastTransformError);
-            pending = null; editing = null; state = null; stopDrag(); clearHistory(); render();
             var text = String(result || 'Could not read Position.').replace(/^Error: /, '');
-            message(text);
+            var idleSelection = !notify && (text === 'Select one video clip to edit Position / Scale.' ||
+                text === 'Open a sequence and select one video clip.');
+            if (!idleSelection) {
+                lastTransformError = {time:Date.now(), result:String(result), axis:activeWrite ? activeWrite.axis : gesture ? gesture.axis : null,
+                    values:state ? state.values.slice() : null, nativeBusy:nativeBusy};
+                console.warn('DM Tools transform',lastTransformError);
+            }
+            pending = null; editing = null; state = null; resetSteps = []; stopDrag(); clearHistory(); render();
+            message(idleSelection ? '' : text);
             if (notify) setStatus(text, 'error');
         }
         function pump() {
@@ -136,13 +166,13 @@
             }
             if (alignWanted) {
                 alignWanted = false; busy = true; render();
-                evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + ');prFrameSelected("align");', function (result) {
+                evalScript(jsxLoad() + 'prFrameSelected("align");', function (result) {
                     busy = false; handleResult(result); readWanted = true; pump();
                 });
                 return;
             }
             if (pending) {
-                var delay = 100 - (Date.now() - lastWrite);
+                var delay = 40 - (Date.now() - lastWrite);
                 if (gesture && delay > 0) {
                     if (!timer) timer = setTimeout(function () { timer = null; pump(); }, delay);
                     return;
@@ -151,7 +181,9 @@
                 if (!job.axis || controlAxis(inputs[job.index]) !== job.axis) { failed('Unknown transform control. Reopen DM Tools.', true); return; }
                 activeWrite = job; busy = true; lastWrite = Date.now();
                 render();
+                var writeStarted = performance.now();
                 evalScript(script(JSON.stringify(job.axis) + ',' + job.value + ',' + JSON.stringify(job.key) + ',' + JSON.stringify(state.values)), function (result) {
+                    timed('write', writeStarted);
                     busy = false; activeWrite = null;
                     var next = parse(result);
                     if (!next || !next.previous || next.key !== job.key) failed(next ? 'Selection changed. Adjust the current clip again.' : result, true);
@@ -164,7 +196,9 @@
                 var change = nativeCommits.shift();
                 busy = true; nativeBusy = true; render();
                 var args = JSON.stringify(change.axis)+','+JSON.stringify(change.before)+','+JSON.stringify(change.after)+','+JSON.stringify(change.key);
-                evalScript('$.evalFile('+JSON.stringify(getPrJsxPath())+');prTransformNativeCommit('+args+');',function(result){
+                var commitStarted = performance.now();
+                evalScript(jsxLoad()+'prTransformNativeCommit('+args+');',function(result){
+                    timed('commit', commitStarted);
                     busy = false; nativeBusy = false;
                     var parts=String(result||'').split('|'), next=parts[0]==='NATIVE'?parse(parts.slice(3).join('|')):parts[0]==='SYNC'?parse(parts.slice(1).join('|')):null;
                     if(!next) failed(result,true);
@@ -181,6 +215,39 @@
                 });
                 return;
             }
+            if (resetSteps.length) {
+                if (!state) { resetSteps = []; render(); return; }
+                var step = resetSteps.shift(), target = state.values.slice(), skip = false;
+                if (step === 'position') {
+                    var size = frameSize(state.key);
+                    if (!size) { failed('Could not read the sequence size.', true); return; }
+                    target[0] = size[0] / 2; target[1] = size[1] / 2;
+                } else if (target[2] === null) skip = true;
+                else target[2] = 100;
+                if (skip || same(target, state.values)) {
+                    if (!resetSteps.length) finishReset();
+                    render(); pump(); return;
+                }
+                var resetKey = state.key, resetGroup = resetGroupId;
+                busy = true; render();
+                evalScript(script('"restore",' + JSON.stringify(target) + ',' + JSON.stringify(resetKey) + ',' + JSON.stringify(state.values)), function (result) {
+                    busy = false;
+                    var next = parse(result);
+                    if (!next || !next.previous || next.key !== resetKey) { failed(next ? 'Selection changed. Adjust the current clip again.' : result, true); return; }
+                    var change = changeFor(next.key);
+                    change.before = next.previous.slice(); change.after = next.values.slice();
+                    change.complete = true; change.nativeQueued = true;
+                    change.axis = step === 'position' ? 'x' : 'scale'; change.group = resetGroup;
+                    future = []; ownsHistory = true; past.push(change); nativeCommits.push(change);
+                    if (past.length > 100) past.shift();
+                    historyState = { key: next.key, values: next.values.slice() };
+                    resetChanged = true;
+                    state = next; message(next.scaleReason); render();
+                    if (!resetSteps.length) finishReset();
+                    pump();
+                });
+                return;
+            }
             if (historyWanted.length) {
                 var direction = historyWanted.shift(), undo = direction === 'undo';
                 var from = undo ? past : future, to = undo ? future : past;
@@ -193,7 +260,7 @@
                 var expected = undo ? entry.after : entry.before;
                 var epoch = historyEpoch;
                 busy = true; render();
-                var historyScript = entry.native ? '$.evalFile('+JSON.stringify(getPrJsxPath())+');prTransformNativeHistory('+JSON.stringify(direction)+','+JSON.stringify(entry.key)+','+JSON.stringify(expected)+','+JSON.stringify(target)+','+(undo?entry.native.after:entry.native.before)+');' : script('"restore",' + JSON.stringify(target) + ',' + JSON.stringify(entry.key) + ',' + JSON.stringify(expected));
+                var historyScript = entry.native ? jsxLoad()+'prTransformNativeHistory('+JSON.stringify(direction)+','+JSON.stringify(entry.key)+','+JSON.stringify(expected)+','+JSON.stringify(target)+','+(undo?entry.native.after:entry.native.before)+');' : script('"restore",' + JSON.stringify(target) + ',' + JSON.stringify(entry.key) + ',' + JSON.stringify(expected));
                 evalScript(historyScript, function (result) {
                     busy = false;
                     var next = parse(result);
@@ -202,6 +269,9 @@
                         if (epoch === historyEpoch) {
                             from.pop(); to.push(entry);
                             historyState = { key: next.key, values: next.values.slice() };
+                            // A Reset is two entries (Position, Scale): take both together.
+                            var sibling = from[from.length - 1];
+                            if (entry.group && sibling && sibling.group === entry.group) historyWanted.push(direction);
                             updateUndoButton();
                         }
                         state = next; message(next.scaleReason); render();
@@ -227,7 +297,7 @@
         }
         function refresh() { readWanted = true; pump(); }
         function requestHistory(direction) {
-            editing = null; stopDrag(); historyWanted.push(direction); render(); pump();
+            editing = null; resetSteps = []; stopDrag(); historyWanted.push(direction); render(); pump();
         }
         function queueDrag(clientX) {
             if (!gesture) return;
@@ -344,10 +414,17 @@
         document.getElementById('prTransformUndo').addEventListener('click', function () { requestHistory('undo'); row.focus(); });
         window.DmClipPosition = {
             getDiagnostics:function(){return lastTransformError;},
+            getTimings:function(){return timings.slice();},
             refresh: refresh,
             undo: function () { requestHistory('undo'); },
+            reset: function () {
+                if (busy || nativeBusy || nativeCommits.length || editing || gesture || dragRead || activeWrite || pending || alignWanted || historyWanted.length || resetSteps.length) return;
+                if (!state) { setStatus('Select one video clip to reset its framing.', 'error'); return; }
+                resetGroupId++; resetChanged = false; resetSteps = ['position', 'scale'];
+                render(); pump();
+            },
             align: function () {
-                pending = null; editing = null; stopDrag(); clearHistory(); alignWanted = true;
+                pending = null; editing = null; resetSteps = []; stopDrag(); clearHistory(); alignWanted = true;
                 setStatus('Centring clips...', 'busy'); render(); pump();
             }
         };

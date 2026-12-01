@@ -532,7 +532,7 @@
             var planArg = JSON.stringify(JSON.stringify({ w: planInfo.windows, c: planInfo.cuts,
                                                           x: planInfo.xfades || [],
                                                           n: planInfo.nights || [] }));
-            var call = '$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prColorGrade(' +
+            var call = dmPrJsxLoad() + ' prColorGrade(' +
                 JSON.stringify(droneName) + ', ' + JSON.stringify(cameraName) + ', ' +
                 JSON.stringify(creativeName) + ', ' + planArg + ');';
             evalScript(call, function (r2) {

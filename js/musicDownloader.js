@@ -117,7 +117,7 @@
             placing = true;
             var safe = mp3Path.replace(/"/g, '\\"');
             var label = name.replace(/"/g, '\\"');
-            evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); placeSoundAtPlayhead("' + safe + '", "' + label + '");', function (r) {
+            evalScript(dmPrJsxLoad() + ' placeSoundAtPlayhead("' + safe + '", "' + label + '");', function (r) {
                 placing = false;
                 if (r === 'true' || (r && r.indexOf('Error') === -1)) setStatus('Placed ✓ ' + name, 'success');
                 else setStatus('Place failed: ' + r, 'error');

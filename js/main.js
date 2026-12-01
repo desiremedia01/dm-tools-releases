@@ -70,7 +70,7 @@ function startAutoCollect() {
             if (count > _lastItemCount) {
                 _lastItemCount = count;
                 var script = HOST === 'PPRO'
-                    ? '$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prCollectFiles();'
+                    ? dmPrJsxLoad() + ' prCollectFiles();'
                     : '$.evalFile(' + JSON.stringify(getJsxPath()) + '); aeCollectFiles();';
                 evalScript(script, function(collectRes) {
                     if (collectRes && collectRes.indexOf('Error') === -1 && collectRes !== '__dev__') {
@@ -196,7 +196,7 @@ var actions = {
         if (button && button.disabled) return;
         if (button) button.disabled = true;
         setStatus('Filling selected clips...', 'busy');
-        evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prFrameSelected("fill");', function(res) {
+        evalScript(dmPrJsxLoad() + ' prFrameSelected("fill");', function(res) {
             if (button) button.disabled = false;
             handleResult(res);
         });
@@ -204,28 +204,28 @@ var actions = {
     prAlign: function() {
         if (window.DmClipPosition && window.DmClipPosition.align) { window.DmClipPosition.align(); return; }
         setStatus('Centring clips...', 'busy');
-        evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prFrameSelected("align");', function(res) { handleResult(res); if (window.DmClipPosition) window.DmClipPosition.refresh(); });
+        evalScript(dmPrJsxLoad() + ' prFrameSelected("align");', function(res) { handleResult(res); if (window.DmClipPosition) window.DmClipPosition.refresh(); });
     },
     prLowpass: function() {
         var button = document.querySelector('[data-action="prLowpass"]');
         if (button && button.disabled) return;
         if (button) button.disabled = true;
         setStatus('Adding Lowpass to selected audio...', 'busy');
-        evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prLowpassSelected();', function(res) {
+        evalScript(dmPrJsxLoad() + ' prLowpassSelected();', function(res) {
             if (button) button.disabled = false;
             handleResult(res);
         });
     },
     prWarpStabilizer: function() {
         setStatus('Applying Warp Stabilizer...', 'busy');
-        evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prWarpStabilizer();', function(res) {
+        evalScript(dmPrJsxLoad() + ' prWarpStabilizer();', function(res) {
             handleResult(res, 'Warp Stabilizer applied!');
         });
     },
     collectFiles: function() {
         setStatus('Collecting files...', 'busy');
         if (HOST === 'PPRO') {
-            evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prCollectFiles();', function(res) {
+            evalScript(dmPrJsxLoad() + ' prCollectFiles();', function(res) {
                 handleResult(res, 'Files collected!');
             });
         } else {
@@ -244,7 +244,7 @@ var actions = {
         var gradeDir;
         try { gradeDir = dmPrepareGradeAssets(); }
         catch (e) { window.dmGradeSetupBusy = false; setStatus('Error: Color Grade assets: ' + e.message, 'error'); return; }
-        evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prEnsureAGItems(' + JSON.stringify(gradeDir) + ');', function(res) {
+        evalScript(dmPrJsxLoad() + ' prEnsureAGItems(' + JSON.stringify(gradeDir) + ');', function(res) {
             window.dmGradeSetupBusy = false;
             if (!res || res.indexOf('Error') === 0) { setStatus(res || 'Error scanning project', 'error'); return; }
             if (res === 'EMPTY') { setStatus('No AG items found in project', 'error'); return; }
@@ -344,6 +344,17 @@ function getPrJsxPath() {
     return './jsx/pr-tools.jsx';
 }
 
+/* Loading pr-tools.jsx (base64 + eval) costs about 0.75 s in Premiere, measured
+   2026-12-01. Reload it only when the file on disk changed, so an edited JSX is
+   still picked up on the next click. Shares the stamp with clip-position.js. */
+function dmPrJsxLoad() {
+    var path = getPrJsxPath(), load = '$.evalFile(' + JSON.stringify(path) + ');', stamp = '';
+    try { var st = require('fs').statSync(path); stamp = String(st.mtimeMs) + ':' + st.size; } catch (e) {}
+    if (!stamp) return load;
+    return 'if($.global.__dmPrJsxStamp!==' + JSON.stringify(stamp) + '||typeof prWarpStabilizer!=="function"||typeof prTransformSelected!=="function"){' +
+        load + '$.global.__dmPrJsxStamp=' + JSON.stringify(stamp) + ';}';
+}
+
 function getLutsPath(subfolder) {
     var base = cs ? cs.getSystemPath('extension') : '.';
     return base + '/assets/luts/' + subfolder + '/';
@@ -368,7 +379,7 @@ document.getElementById('undoBtn').addEventListener('click', function() {
     }
     if (HOST === 'PPRO' && _lastEffect.type === 'Color Grade') {
         setStatus('Undoing Color Grade...', 'busy');
-        evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prColorGradeUndo();', function (res) {
+        evalScript(dmPrJsxLoad() + ' prColorGradeUndo();', function (res) {
             var p = String(res || '').split('|');
             if (p[0] !== 'OK') { setStatus(res || 'Premiere did not respond.', 'error'); return; }
             _lastEffect = null;
@@ -382,7 +393,7 @@ document.getElementById('undoBtn').addEventListener('click', function() {
     }
     setStatus('Undoing ' + _lastEffect.type + '...', 'busy');
     var undoScript = HOST === 'PPRO'
-        ? '$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); undoLastEffect("' + (_lastEffect.compName || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '", "' + (_lastEffect.layerName || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '");'
+        ? dmPrJsxLoad() + ' undoLastEffect("' + (_lastEffect.compName || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '", "' + (_lastEffect.layerName || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '");'
         : '$.evalFile(' + JSON.stringify(getJsxPath()) + '); undoLastEffect("' + (_lastEffect.compName || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '", "' + (_lastEffect.layerName || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '");';
     evalScript(undoScript, function(res) {
         if (!res || res === 'undefined' || res === '__dev__') {
@@ -587,7 +598,7 @@ cgApplyBtn.addEventListener('click', function() {
     // colorGrade.js le os comps .aep e cobre eles na track de conversao;
     // sem o modulo, cai no caminho antigo (comps pulados)
     if (window.DM_applyColorGrade) { window.DM_applyColorGrade(drone, camera, creative); return; }
-    evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); prColorGrade(' + JSON.stringify(drone) + ', ' + JSON.stringify(camera) + ', ' + JSON.stringify(creative) + ');', function(res) {
+    evalScript(dmPrJsxLoad() + ' prColorGrade(' + JSON.stringify(drone) + ', ' + JSON.stringify(camera) + ', ' + JSON.stringify(creative) + ');', function(res) {
         if (res && /^error/i.test(res)) handleResult(res);
                 else DM_colorGradeStatus(res);
     });
@@ -727,7 +738,7 @@ function sbPlaceSound(sound, btn) {
     var safeLabel = sound.label.replace(/"/g, '\\"');
     setStatus('Placing ' + sound.label + '...', 'busy');
     evalScript(
-        '$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); placeSoundAtPlayhead("' + safePath + '", "' + safeLabel + '");',
+        dmPrJsxLoad() + ' placeSoundAtPlayhead("' + safePath + '", "' + safeLabel + '");',
         function(res) {
             if (!res || res === 'false' || res === 'EvalScript error.') {
                 handleResult('Error: could not place clip — check timeline');
@@ -747,7 +758,7 @@ function sbPreload() {
         });
     });
     var escapedJSON = JSON.stringify(paths).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    evalScript('$.evalFile(' + JSON.stringify(getPrJsxPath()) + '); preloadSounds(\'' + escapedJSON + '\');');
+    evalScript(dmPrJsxLoad() + ' preloadSounds(\'' + escapedJSON + '\');');
 }
 
 

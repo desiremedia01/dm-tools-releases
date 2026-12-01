@@ -1,0 +1,89 @@
+/* Premiere layout (2026-12-01): framing on top, tools grouped in cards,
+   download docked at the bottom, visible result banner.
+   Everything is scoped to body.dm2, which js/panel-layout.js sets in Premiere only.
+   After Effects keeps the previous layout. */
+
+body.dm2 .content {display:flex;flex-direction:column;padding:0;}
+body.dm2 #aiSection,
+body.dm2 #collectBar {display:none !important;}
+body.dm2 #prSection {padding:10px 16px 8px;border-bottom:0;}
+body.dm2 #prSection > .section-header,
+body.dm2 #prSection > .btn-grid {display:none;}
+
+.dm2-label {flex:none;box-sizing:border-box;width:134px;padding-left:8px;color:var(--text-2);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;}
+
+/* Framing row */
+.dm2-framing {display:flex;align-items:center;gap:10px;padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid var(--border);}
+body.dm2 .framing-shortcuts {flex:1;min-width:0;margin-left:0;gap:8px;flex-wrap:wrap;}
+body.dm2 .framing-shortcut {width:auto;flex:0 0 auto;height:30px;min-height:30px;padding:0 10px;gap:6px;background:#242424;border:0;border-radius:6px;color:var(--text-1);font-size:12px;}
+body.dm2 .framing-shortcut:hover {background:#2c2c2c;}
+body.dm2 .framing-shortcut svg {color:var(--text-2);}
+body.dm2 .clip-position {margin-left:0;gap:8px;}
+body.dm2 .clip-position-axis {flex-direction:row-reverse;height:30px;padding:0 9px;gap:4px;background:#242424;border-radius:6px;}
+body.dm2 .clip-position-axis.clip-scale {flex-direction:row;}
+body.dm2 .clip-position-axis.clip-scale::before {content:"Scale";margin-right:2px;}
+body.dm2 .clip-position-axis input {width:44px;}
+body.dm2 .clip-position-note {margin:-4px 0 10px 8px;}
+
+/* Tool cards */
+.dm2-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+.dm2-card {min-width:0;padding:7px 6px 5px;background:#202020;border-radius:8px;}
+.dm2-card--wide {grid-column:1 / -1;}
+.dm2-card--wide .dm2-list {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;}
+.dm2-card-title {padding:0 8px;margin-bottom:2px;color:var(--text-2);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;}
+body.dm2 .dm2-tool {display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;height:26px;min-height:26px;padding:0 8px;background:transparent;border:0;border-radius:6px;color:var(--text-1);font-size:12.5px;font-weight:500;line-height:1;text-align:left;}
+body.dm2 .dm2-tool:hover {background:#2c2c2c;}
+body.dm2 .dm2-tool:active {background:#2c2c2c;opacity:.6;}
+.dm2-tool .tool-icon {color:var(--text-2);}
+.dm2-name {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dm2-hint {margin-left:auto;padding-left:8px;color:var(--text-3);font-size:11px;font-weight:400;white-space:nowrap;}
+.dm2-card--wide .dm2-hint {display:none;}
+body.dm2 .dm2-flash-err {box-shadow:inset 0 0 0 1.5px #ff6b61;}
+body.dm2 .dm2-flash-ok {box-shadow:inset 0 0 0 1.5px #4cd07d;}
+.dm2-flash-err .tool-icon {color:#ff6b61;}
+.dm2-flash-ok .tool-icon {color:#4cd07d;}
+
+/* Download audio, docked above the status bar */
+body.dm2 #vgJobsPanel {order:1;}
+body.dm2 #downloadSection {order:2;margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--border);border-bottom:0;}
+body.dm2 #downloadSection .section-header {flex:none;box-sizing:border-box;width:134px;margin:0;padding-left:8px;}
+body.dm2 #downloadSection .section-title {font-size:11px;font-weight:600;letter-spacing:.09em;white-space:nowrap;}
+body.dm2 #downloadSection > div:last-child {flex:1;min-width:0;}
+body.dm2 #mdUrlInput {height:32px;padding:0 10px !important;background:#151515 !important;border:1px solid rgba(255,255,255,.08) !important;}
+body.dm2 #mdPasteBtn {height:32px;padding:0 12px !important;background:#242424;border:0;border-radius:6px;}
+body.dm2 #mdPasteBtn:hover {background:#2c2c2c;}
+body.dm2 #prMusicDownload {height:32px;padding:0 14px;background:#409cff;border:0;border-radius:6px;color:#06121f;font-weight:600;}
+body.dm2 #prMusicDownload:hover {background:#409cff;opacity:.85;}
+
+/* Status bar with Collect Files beside Report bug */
+body.dm2 .status-bar {padding:8px 16px;border-top:1px solid var(--border);}
+body.dm2 .status-msg {font-size:12px;}
+body.dm2 .status-bar .collect-btn {margin-left:auto;gap:6px;min-height:0;padding:4px 0;color:var(--text-1);font-size:11px;flex-shrink:0;}
+body.dm2 .status-bar .collect-btn .tool-icon {width:14px;height:14px;flex-basis:14px;color:var(--text-2);}
+body.dm2 #reportBugBtn {margin-left:14px;padding-left:14px;font-size:11px;}
+
+/* Single undo, in the header: names what it undoes. The Framing row's own one is hidden. */
+body.dm2 #prTransformUndo {display:none;}
+body.dm2 .dm2-header-undo {order:-1;height:26px;margin:0 6px 0 0 !important;padding:0 10px !important;background:#242424;border-radius:6px;color:var(--text-1);font-size:11px !important;white-space:nowrap;}
+body.dm2 .dm2-header-undo:hover {background:#2c2c2c;}
+
+/* Result banner */
+.dm2-banner {display:none;flex-shrink:0;align-items:flex-start;gap:9px;padding:9px 16px;border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.35;}
+.dm2-banner.is-on {display:flex;}
+.dm2-banner.is-err {background:#3a1f1d;color:#ffd2ce;}
+.dm2-banner.is-ok {background:#1c3325;color:#c9f2d8;}
+.dm2-banner svg {flex:none;width:16px;height:16px;margin-top:1px;}
+.dm2-banner-text {min-width:0;overflow-wrap:anywhere;}
+.dm2-banner-text b {margin-right:8px;font-weight:600;}
+.dm2-banner-x {margin-left:auto;padding:0 2px;background:none;border:0;color:inherit;opacity:.7;font-size:16px;line-height:1;cursor:pointer;}
+.dm2-banner-x:hover {opacity:1;}
+
+/* Narrow panel: one column */
+@media (max-width:520px) {
+ .dm2-grid,.dm2-card--wide .dm2-list {grid-template-columns:minmax(0,1fr);}
+ .dm2-card--wide .dm2-hint {display:inline;}
+ .dm2-framing {display:block;}
+ .dm2-framing .dm2-label {display:block;width:auto;margin-bottom:6px;}
+ body.dm2 #downloadSection {flex-direction:column;align-items:stretch;gap:6px;}
+ body.dm2 #downloadSection .section-header {width:auto;}
+}
