@@ -1,381 +1,382 @@
 {
-  "version": "1.12.1",
+  "version": "1.12.2",
   "files": [
     {
       "path": "js/CSInterface.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/CSInterface.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/CSInterface.js"
     },
     {
       "path": "index.html",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/index.html"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/index.html"
     },
     {
       "path": "css/style.css",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/css/style.css"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/css/style.css"
     },
     {
       "path": "js/main.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/main.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/main.js"
     },
     {
       "path": "js/updater.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/updater.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/updater.js"
     },
     {
       "path": "js/video-gen.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/video-gen.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/video-gen.js"
     },
     {
       "path": "jsx/ae-tools.jsx",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/jsx/ae-tools.jsx"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/jsx/ae-tools.jsx"
     },
     {
       "path": "jsx/pr-tools.jsx",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/jsx/pr-tools.jsx"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/jsx/pr-tools.jsx"
     },
     {
       "path": "js/stagingSequence.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/stagingSequence.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/stagingSequence.js"
     },
     {
       "path": "js/enhanceSpeech.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/enhanceSpeech.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/enhanceSpeech.js"
     },
     {
       "path": "js/autoSfx.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/autoSfx.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/autoSfx.js"
     },
     {
       "path": "js/colorGrade.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/colorGrade.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/colorGrade.js"
     },
     {
       "path": "js/autoGrade.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/autoGrade.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/autoGrade.js"
     },
     {
       "path": "js/gradeMiner.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/gradeMiner.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/gradeMiner.js"
     },
     {
       "path": "js/reportBug.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/reportBug.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/reportBug.js"
     },
     {
       "path": "calibration/gradeStats.json",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/calibration/gradeStats.json"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/calibration/gradeStats.json"
     },
     {
       "path": "assets/luts/conversion/Slog3.cube",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/luts/conversion/Slog3.cube"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/luts/conversion/Slog3.cube"
     },
     {
       "path": "js/musicDownloader.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/musicDownloader.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/musicDownloader.js"
     },
     {
       "path": "js/quickExport.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/quickExport.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/quickExport.js"
     },
     {
       "path": "js/quickStill.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/quickStill.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/quickStill.js"
     },
     {
       "path": "js/auth.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/auth.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/auth.js"
     },
     {
       "path": "css/desire-panel.css",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/css/desire-panel.css"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/css/desire-panel.css"
     },
     {
       "path": "js/settings.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/settings.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/settings.js"
     },
     {
       "path": "brand/colors_and_type.css",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/brand/colors_and_type.css"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/brand/colors_and_type.css"
     },
     {
       "path": "assets/logo.png",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/logo.png"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/logo.png"
     },
     {
       "path": "assets/kollosche-pin.png",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/kollosche-pin.png"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/kollosche-pin.png"
     },
     {
       "path": "assets/grade/AG_Conversion_Clog3.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Clog3.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Clog3.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_Air3.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Air3.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Air3.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_Mavic4.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Mavic4.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Mavic4.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Grade.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Grade.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Grade.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_Dlog.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Dlog.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Dlog.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Creative_Kodak Killer.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Creative_Kodak Killer.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Creative_Kodak Killer.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Creative_Mother Earth.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Creative_Mother Earth.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Creative_Mother Earth.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_Clog2.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Clog2.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Clog2.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_RED.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_RED.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_RED.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_Flog2.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Flog2.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Flog2.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_Avata.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Avata.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Avata.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Creative_M31.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Creative_M31.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Creative_M31.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Creative_Noir.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Creative_Noir.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Creative_Noir.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_Slog3.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Slog3.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Slog3.prproj.b64"
     },
     {
       "path": "assets/grade/AG_Conversion_Mavic3.prproj.b64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/AG_Conversion_Mavic3.prproj.b64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/AG_Conversion_Mavic3.prproj.b64"
     },
     {
       "path": "js/secure-store.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/secure-store.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/secure-store.js"
     },
     {
       "path": "js/secure-update.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/secure-update.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/secure-update.js"
     },
     {
       "path": "oauth-client.json",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/oauth-client.json"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/oauth-client.json"
     },
     {
       "path": "update-public.pem",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/update-public.pem"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/update-public.pem"
     },
     {
       "path": "CSXS/manifest.xml",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/CSXS/manifest.xml"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/CSXS/manifest.xml"
     },
     {
       "path": "js/inline-15.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/inline-15.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/inline-15.js"
     },
     {
       "path": "js/transcribe-service.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/transcribe-service.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/transcribe-service.js"
     },
     {
       "path": "js/reframe.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/reframe.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/reframe.js"
     },
     {
       "path": "js/text-animation.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/text-animation.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/text-animation.js"
     },
     {
       "path": "js/tooltips.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/tooltips.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/tooltips.js"
     },
     {
       "path": "js/musicAnalysis.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/musicAnalysis.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/musicAnalysis.js"
     },
     {
       "path": "js/transcribe-context.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/transcribe-context.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/transcribe-context.js"
     },
     {
       "path": "js/transcribe-local.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/transcribe-local.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/transcribe-local.js"
     },
     {
       "path": "js/autoAssembly.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/autoAssembly.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/autoAssembly.js"
     },
     {
       "path": "js/text-editor-model.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/text-editor-model.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/text-editor-model.js"
     },
     {
       "path": "js/transcribe-remap.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/transcribe-remap.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/transcribe-remap.js"
     },
     {
       "path": "js/clip-position.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/clip-position.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/clip-position.js"
     },
     {
       "path": "js/auditor.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/auditor.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/auditor.js"
     },
     {
       "path": "js/transcribe-settings.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/transcribe-settings.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/transcribe-settings.js"
     },
     {
       "path": "js/cutGrid.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/cutGrid.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/cutGrid.js"
     },
     {
       "path": "jsx/text-animation.jsx",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/jsx/text-animation.jsx"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/jsx/text-animation.jsx"
     },
     {
       "path": "jsx/transcribe.jsx",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/jsx/transcribe.jsx"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/jsx/transcribe.jsx"
     },
     {
       "path": "assets/text-animation/template.aep",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/text-animation/template.aep"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/text-animation/template.aep"
     },
     {
       "path": "assets/speech/whisper-LICENSE.txt",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/speech/whisper-LICENSE.txt"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/speech/whisper-LICENSE.txt"
     },
     {
       "path": "assets/speech/README.txt",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/speech/README.txt"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/speech/README.txt"
     },
     {
       "path": "bin/whisper-cli",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/bin/whisper-cli"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/bin/whisper-cli"
     },
     {
       "path": "bin/speech-ffmpeg",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/bin/speech-ffmpeg"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/bin/speech-ffmpeg"
     },
     {
       "path": "assets/speech/ffmpeg-LICENSE.txt",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/speech/ffmpeg-LICENSE.txt"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/speech/ffmpeg-LICENSE.txt"
     },
     {
       "path": "assets/speech/ffmpeg-README.txt",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/speech/ffmpeg-README.txt"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/speech/ffmpeg-README.txt"
     },
     {
       "path": "assets/speech/ffmpeg-source.tar.xz",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/speech/ffmpeg-source.tar.xz"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/speech/ffmpeg-source.tar.xz"
     },
     {
       "path": "assets/logodm.png",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/logodm.png"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/logodm.png"
     },
     {
       "path": "js/node-runtime.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/node-runtime.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/node-runtime.js"
     },
     {
       "path": "bin/yt-dlp",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/bin/yt-dlp"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/bin/yt-dlp"
     },
     {
       "path": "js/text-presets-model.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/text-presets-model.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/text-presets-model.js"
     },
     {
       "path": "js/text-presets.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/text-presets.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/text-presets.js"
     },
     {
       "path": "jsx/text-presets.jsx",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/jsx/text-presets.jsx"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/jsx/text-presets.jsx"
     },
     {
       "path": "css/text-presets.css",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/css/text-presets.css"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/css/text-presets.css"
     },
     {
       "path": "css/text-editor.css",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/css/text-editor.css"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/css/text-editor.css"
     },
     {
       "path": "js/motion-tools.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/motion-tools.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/motion-tools.js"
     },
     {
       "path": "jsx/motion-tools.jsx",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/jsx/motion-tools.jsx"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/jsx/motion-tools.jsx"
     },
     {
       "path": "css/motion-tools.css",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/css/motion-tools.css"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/css/motion-tools.css"
     },
     {
       "path": "js/gemini-client.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/gemini-client.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/gemini-client.js"
     },
     {
       "path": "js/gemini-settings.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/gemini-settings.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/gemini-settings.js"
     },
     {
       "path": "bin/ffmpeg-arm64",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/bin/ffmpeg-arm64"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/bin/ffmpeg-arm64"
     },
     {
       "path": "js/lumetri.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/lumetri.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/lumetri.js"
     },
     {
       "path": "jsx/dm-lumetri.jsx",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/jsx/dm-lumetri.jsx"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/jsx/dm-lumetri.jsx"
     },
     {
       "path": "assets/grade/lumetri-default.xml",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/grade/lumetri-default.xml"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/grade/lumetri-default.xml"
     },
     {
       "path": "assets/presets/quick_export_hq_1080.epr",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/presets/quick_export_hq_1080.epr"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/presets/quick_export_hq_1080.epr"
     },
     {
       "path": "assets/presets/quick_export_hq_4k.epr",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/assets/presets/quick_export_hq_4k.epr"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/assets/presets/quick_export_hq_4k.epr"
     },
     {
       "path": "css/panel-layout.css",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/css/panel-layout.css"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/css/panel-layout.css"
     },
     {
       "path": "css/panel-pages.css",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/css/panel-pages.css"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/css/panel-pages.css"
     },
     {
       "path": "js/panel-layout.js",
-      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/3715fb735069a5871df3eb739080c02b55162876/js/panel-layout.js"
+      "url": "https://raw.githubusercontent.com/desiremedia01/dm-tools-releases/db4804bf3dda32a5ee0a1d5e8c6a493f13bf3e7d/js/panel-layout.js"
     }
   ],
   "notes": [
-    "\ud83c\udf0a <b>Underwater Text</b> \u2014 new After Effects tool. Select a text layer with water footage right below it and the text sinks into the waves: Displacement Map driven by the footage, Overlay blend in the text's own colour and a light blur on the edges. Strength adapts to the comp size and can be fine-tuned in Effect Controls."
+    "\u26a1 <b>Auto Ramp \u00b7 After Effects</b> \u2014 now works on reversed clips and clips with changed speed or time remapping. Their timing stays in the precomp and Warp Stabilizer is applied to the plain footage underneath, analysing only the part of the clip you use.",
+    "\ud83c\udf99\ufe0f <b>Enhance Speech</b> \u2014 audio with speed changes, reversed clips and After Effects comps is now rendered by Premiere exactly as it plays on the timeline, then mixed into the same mp3."
   ],
   "releases": [
     {
@@ -517,6 +518,13 @@
       "version": "1.12.1",
       "notes": [
         "\ud83c\udf0a <b>Underwater Text</b> \u2014 new After Effects tool. Select a text layer with water footage right below it and the text sinks into the waves: Displacement Map driven by the footage, Overlay blend in the text's own colour and a light blur on the edges. Strength adapts to the comp size and can be fine-tuned in Effect Controls."
+      ]
+    },
+    {
+      "version": "1.12.2",
+      "notes": [
+        "\u26a1 <b>Auto Ramp \u00b7 After Effects</b> \u2014 now works on reversed clips and clips with changed speed or time remapping. Their timing stays in the precomp and Warp Stabilizer is applied to the plain footage underneath, analysing only the part of the clip you use.",
+        "\ud83c\udf99\ufe0f <b>Enhance Speech</b> \u2014 audio with speed changes, reversed clips and After Effects comps is now rendered by Premiere exactly as it plays on the timeline, then mixed into the same mp3."
       ]
     }
   ]
