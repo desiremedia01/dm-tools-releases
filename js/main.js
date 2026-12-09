@@ -180,6 +180,12 @@ var actions = {
             handleResult(res);
         });
     },
+    underwaterText: function() {
+        setStatus('Applying Underwater Text...', 'busy');
+        evalScript('$.evalFile(' + JSON.stringify(getJsxPath()) + '); underwaterText();', function(res) {
+            handleResult(res);
+        });
+    },
     ccRepetile: function() {
         setStatus('Applying CC RepeTile...', 'busy');
         evalScript('$.evalFile(' + JSON.stringify(getJsxPath()) + '); ccRepetile();', function(res) {
